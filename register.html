@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Register</title>
+</head>
+
+<body>
+    <div class="register">
+        <div class="regcon">
+            <h2>Register</h2>
+
+            <form onsubmit="return checkPassword()">
+                <input type="text" placeholder="Enter Full Name" name="fname" required>
+                <input type="text" placeholder="Enter Username" name="uname" required>
+                <input type="email" placeholder="Enter Email" name="email" required>
+                <input type="password" id="password" placeholder="Enter Password" required>
+                <input type="password" id="confirm_password" placeholder="Confirm Password" required>
+                <button type="submit">Register</button>
+                <h5>Already have an account? <a href="index.html">Login</a></h5>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function checkPassword() {
+            const password = document.getElementById("password").value;
+            const confirmPassword = document.getElementById("confirm_password").value;
+
+            if (password !== confirmPassword) {
+                alert("The password should be the same as the confirm password!");
+                return false;
+            }
+            window.location.href = "index.html";
+            return true;
+        }
+    </script>
+</body>
+
+</html>
